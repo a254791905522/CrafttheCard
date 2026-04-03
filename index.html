@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirate Fleet Defence — Naval Strategy &amp; Merge Battles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --abyss: #061018;
+            --deep: #0c1e2e;
+            --sea: #143d52;
+            --foam: #1a5f6e;
+            --gold: #c9a227;
+            --gold-bright: #e8c547;
+            --copper: #8b6914;
+            --mist: #9db4c4;
+            --salt: #dce8ee;
+            --lantern: rgba(232, 197, 71, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--salt);
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26, 95, 110, 0.45), transparent 60%),
+                radial-gradient(ellipse 100% 40% at 100% 100%, rgba(201, 162, 39, 0.08), transparent 50%),
+                linear-gradient(180deg, var(--abyss) 0%, var(--deep) 35%, #0a1620 100%);
+            padding: 36px 20px 56px;
+            overflow-x: hidden;
+        }
+
+        .waves {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+            background-image:
+                repeating-linear-gradient(
+                    105deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(157, 180, 196, 0.06) 40px,
+                    rgba(157, 180, 196, 0.06) 41px
+                );
+            animation: drift 28s linear infinite;
+        }
+
+        @keyframes drift {
+            from { background-position: 0 0; }
+            to { background-position: 200px 80px; }
+        }
+
+        .shell {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plank {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            border: 1px solid rgba(201, 162, 39, 0.45);
+            border-radius: 4px;
+            background: linear-gradient(180deg, rgba(20, 61, 82, 0.85), rgba(6, 16, 24, 0.9));
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            box-shadow:
+                inset 0 1px 0 rgba(232, 197, 71, 0.15),
+                0 8px 24px rgba(0, 0, 0, 0.35);
+            margin-bottom: 24px;
+        }
+
+        .plank::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold-bright);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 12px 8px 32px;
+        }
+
+        h1 {
+            font-family: "Cinzel", serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 5.5vw, 3.15rem);
+            line-height: 1.12;
+            color: var(--salt);
+            text-shadow: 0 0 40px rgba(232, 197, 71, 0.2);
+            margin-bottom: 14px;
+        }
+
+        h1 span {
+            color: var(--gold-bright);
+        }
+
+        .tagline {
+            font-family: "Cinzel", serif;
+            font-weight: 600;
+            font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+            color: var(--mist);
+            letter-spacing: 0.04em;
+            margin-bottom: 22px;
+        }
+
+        .lead {
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--mist);
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .pill {
+            padding: 8px 16px;
+            border-radius: 2px;
+            background: rgba(20, 61, 82, 0.55);
+            border: 1px solid rgba(157, 180, 196, 0.25);
+            font-weight: 600;
+            font-size: 0.86rem;
+            color: var(--salt);
+        }
+
+        .showcase {
+            margin-top: 8px;
+            padding: 32px 26px;
+            border-radius: 6px;
+            background:
+                linear-gradient(135deg, rgba(201, 162, 39, 0.06) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(12, 30, 46, 0.95), rgba(6, 16, 24, 0.98));
+            border: 1px solid rgba(201, 162, 39, 0.28);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(232, 197, 71, 0.08);
+        }
+
+        .showcase h2 {
+            font-family: "Cinzel", serif;
+            font-size: 1.45rem;
+            color: var(--gold-bright);
+            text-align: center;
+            margin-bottom: 22px;
+            letter-spacing: 0.06em;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .feature {
+            border-radius: 4px;
+            padding: 20px 18px;
+            background: rgba(6, 16, 24, 0.65);
+            border: 1px solid rgba(26, 95, 110, 0.4);
+            border-left: 3px solid var(--gold);
+        }
+
+        .feature h3 {
+            font-family: "Cinzel", serif;
+            font-size: 1.02rem;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            font-size: 0.96rem;
+            line-height: 1.6;
+            color: var(--mist);
+        }
+
+        .highlights {
+            margin-top: 26px;
+            padding: 24px 22px;
+            border-radius: 4px;
+            background: var(--lantern);
+            border: 1px dashed rgba(201, 162, 39, 0.35);
+        }
+
+        .highlights h2 {
+            font-family: "Cinzel", serif;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--salt);
+            text-align: left;
+        }
+
+        .highlights ul {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .highlights li {
+            padding: 12px 14px 12px 44px;
+            position: relative;
+            background: rgba(6, 16, 24, 0.5);
+            border-radius: 2px;
+            border: 1px solid rgba(157, 180, 196, 0.12);
+            color: var(--mist);
+            line-height: 1.55;
+            font-size: 0.95rem;
+        }
+
+        .highlights li::before {
+            content: "⚓";
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .audience {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 0.96rem;
+            color: var(--mist);
+            line-height: 1.65;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .audience strong {
+            color: var(--gold-bright);
+        }
+
+        .cta-row {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: "Cinzel", serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 15px 28px;
+            border-radius: 3px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-store {
+            color: var(--abyss);
+            background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+            border: 1px solid var(--copper);
+            box-shadow: 0 10px 32px rgba(201, 162, 39, 0.35);
+        }
+
+        .btn-outline {
+            color: var(--gold-bright);
+            background: transparent;
+            border: 2px solid rgba(201, 162, 39, 0.55);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .foot {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: rgba(157, 180, 196, 0.65);
+            letter-spacing: 0.02em;
+        }
+
+        .foot a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .foot a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="waves" aria-hidden="true"></div>
+    <main class="shell">
+        <section class="hero">
+            <span class="plank">Strategy · Free · iPhone &amp; iPad</span>
+            <h1>Pirate Fleet <span>Defence</span></h1>
+            <p class="tagline">Merge. Aim. Command the tide.</p>
+            <p class="lead">
+                Command your fleet in a fast-paced naval strategy adventure with a unique slingshot twist. Merge ships to evolve stronger vessels, outplay rivals on shifting waters, and choose upgrades that match your style. Plan every volley, survive tougher waves, and climb from rookie captain to legendary pirate commander.
+            </p>
+            <div class="pill-row">
+                <span class="pill">Ship merging</span>
+                <span class="pill">Slingshot combat</span>
+                <span class="pill">Wave defence</span>
+                <span class="pill">Tactical upgrades</span>
+            </div>
+        </section>
+
+        <section class="showcase">
+            <h2>Why set sail with us</h2>
+            <div class="feature-grid">
+                <article class="feature">
+                    <h3>Build a stronger line</h3>
+                    <p>Combine vessels on the fly to unlock fiercer hulls and better firepower—your fleet evolves as the battle heats up.</p>
+                </article>
+                <article class="feature">
+                    <h3>Aim with purpose</h3>
+                    <p>The slingshot-style aiming keeps fights kinetic and readable: line up shots, read the swell, and punish careless enemies.</p>
+                </article>
+                <article class="feature">
+                    <h3>Depth without clutter</h3>
+                    <p>Easy to pick up, rewarding to master—new threats and smarter foes push you to refine timing, positioning, and upgrade paths.</p>
+                </article>
+            </div>
+
+            <div class="highlights">
+                <h2>Battle log — features</h2>
+                <ul>
+                    <li>Fast naval strategy with merge mechanics and evolving ships.</li>
+                    <li>Slingshot aiming for skill-based shots on dynamic waters.</li>
+                    <li>Powerful upgrades and build choices for each run or stage.</li>
+                    <li>Rising difficulty with enemies that demand sharper tactics.</li>
+                    <li>Polished loop: short sessions, clear goals, satisfying mastery.</li>
+                </ul>
+            </div>
+
+            <p class="audience">
+                Built for players who enjoy merge games, tower-style defence, and arcade naval combat—hoist the colours in <strong>Pirate Fleet Defence</strong> on the App Store.
+            </p>
+
+            <div class="cta-row">
+                <a class="btn btn-store" href="https://apps.apple.com/us/app/pirate-fleet-defence/id6761258563?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                <a class="btn btn-outline" href="privacy.html">Privacy &amp; data</a>
+            </div>
+            <p class="foot">© 2026 Aaqib Javed. <a href="https://apps.apple.com/us/app/pirate-fleet-defence/id6761258563?uo=4" target="_blank" rel="noopener noreferrer">App Store listing</a></p>
+        </section>
+    </main>
+</body>
+</html>

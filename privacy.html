@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Charter — Pirate Fleet Defence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --abyss: #061018;
+            --deep: #0c1e2e;
+            --sea: #143d52;
+            --gold: #c9a227;
+            --gold-bright: #e8c547;
+            --mist: #9db4c4;
+            --salt: #dce8ee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--salt);
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse 70% 45% at 0% 0%, rgba(201, 162, 39, 0.07), transparent 55%),
+                linear-gradient(185deg, var(--abyss) 0%, var(--deep) 40%, #081218 100%);
+            padding: 32px 18px 52px;
+            line-height: 1.7;
+        }
+
+        .page {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .masthead {
+            text-align: center;
+            padding: 28px 20px 32px;
+            margin-bottom: 28px;
+            border-bottom: 2px solid rgba(201, 162, 39, 0.35);
+            background: linear-gradient(180deg, rgba(20, 61, 82, 0.35), transparent);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .crest {
+            font-size: 2.25rem;
+            line-height: 1;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 12px rgba(232, 197, 71, 0.25));
+        }
+
+        h1 {
+            font-family: "Cinzel", serif;
+            font-size: clamp(1.65rem, 4vw, 2.1rem);
+            font-weight: 700;
+            color: var(--gold-bright);
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--mist);
+        }
+
+        .stamp {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 14px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--abyss);
+            background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+            border: 1px solid rgba(139, 105, 20, 0.6);
+            border-radius: 2px;
+        }
+
+        .jump {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 28px;
+            padding: 18px 20px;
+            background: rgba(6, 16, 24, 0.75);
+            border: 1px solid rgba(26, 95, 110, 0.45);
+            border-radius: 4px;
+        }
+
+        .jump strong {
+            font-family: "Cinzel", serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+
+        .jump a {
+            color: var(--mist);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 4px 0;
+            border-left: 2px solid transparent;
+            padding-left: 10px;
+            margin-left: -10px;
+        }
+
+        .jump a:hover {
+            color: var(--gold-bright);
+            border-left-color: var(--gold);
+        }
+
+        article.block {
+            margin-bottom: 20px;
+            padding: 22px 22px 20px;
+            background: rgba(12, 30, 46, 0.55);
+            border: 1px solid rgba(157, 180, 196, 0.15);
+            border-radius: 4px;
+            border-top: 3px solid rgba(201, 162, 39, 0.5);
+        }
+
+        article.block h2 {
+            font-family: "Cinzel", serif;
+            font-size: 1.05rem;
+            color: var(--salt);
+            margin-bottom: 12px;
+            letter-spacing: 0.03em;
+        }
+
+        article.block p,
+        article.block li {
+            color: var(--mist);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        article.block p:last-child {
+            margin-bottom: 0;
+        }
+
+        article.block ul {
+            margin: 10px 0 0 1.15rem;
+        }
+
+        article.block li {
+            margin-bottom: 8px;
+        }
+
+        .banner {
+            margin-top: 14px;
+            padding: 16px 18px;
+            background: rgba(232, 197, 71, 0.08);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            border-radius: 3px;
+            font-weight: 600;
+            color: var(--salt);
+        }
+
+        .banner a {
+            color: var(--gold-bright);
+            word-break: break-all;
+        }
+
+        .deck {
+            margin-top: 32px;
+            padding: 24px;
+            text-align: center;
+            background: rgba(6, 16, 24, 0.8);
+            border: 1px solid rgba(201, 162, 39, 0.25);
+            border-radius: 4px;
+        }
+
+        .deck p {
+            color: var(--mist);
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .deck a.store {
+            display: inline-block;
+            font-family: "Cinzel", serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--abyss);
+            background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+            padding: 12px 24px;
+            border-radius: 3px;
+            text-decoration: none;
+            border: 1px solid rgba(139, 105, 20, 0.55);
+        }
+
+        .deck a.store:hover {
+            filter: brightness(1.05);
+        }
+
+        .nav-row {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .nav-row a.home {
+            font-weight: 700;
+            color: var(--gold-bright);
+            text-decoration: none;
+            padding: 10px 18px;
+            border: 1px solid rgba(201, 162, 39, 0.4);
+            border-radius: 3px;
+        }
+
+        .nav-row a.home:hover {
+            background: rgba(201, 162, 39, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="masthead">
+            <div class="crest" aria-hidden="true">📜</div>
+            <h1>Privacy charter</h1>
+            <p class="subtitle">Pirate Fleet Defence — mobile game (iOS / iPadOS)</p>
+            <span class="stamp">Last revised · April 3, 2026</span>
+        </header>
+
+        <nav class="jump" aria-label="Section links">
+            <strong>Navigate</strong>
+            <a href="#scope">Scope of this document</a>
+            <a href="#collection">What we collect</a>
+            <a href="#apple">Apple &amp; your device</a>
+            <a href="#children">Younger players</a>
+            <a href="#rights">Your rights &amp; choices</a>
+            <a href="#changes">Changes over time</a>
+            <a href="#official">Authoritative policy link</a>
+        </nav>
+
+        <article class="block" id="scope">
+            <h2>Scope of this document</h2>
+            <p>
+                This charter summarizes how <strong>Pirate Fleet Defence</strong> treats privacy when you install and play the game on Apple devices. It is a companion to the disclosures shown on the App Store and to the developer’s formal privacy policy (linked below). If anything here conflicts with the App Store label or the official policy, those sources govern.
+            </p>
+        </article>
+
+        <article class="block" id="collection">
+            <h2>What we collect</h2>
+            <p>
+                According to the App Store privacy details for this title, the developer has indicated that <strong>the app does not collect data</strong> from you for tracking or analytics in the way some games do. We do not operate account registration inside this charter—any future feature that asks for personal information would be described in an updated notice and, where required, in-app disclosures.
+            </p>
+            <p>Typical items we therefore do <em>not</em> rely on for gameplay include:</p>
+            <ul>
+                <li>Contact lists, precise location streams, or health data tied to your identity.</li>
+                <li>Custom profiles you must create solely to play the core offline-style loop.</li>
+            </ul>
+            <p>Platform services (Apple) may still process technical signals needed to deliver the download, updates, and device security—see the next section.</p>
+        </article>
+
+        <article class="block" id="apple">
+            <h2>Apple &amp; your device</h2>
+            <p>
+                Apple may collect or process information related to App Store purchases, crash diagnostics you opt into, iCloud backups, and system-level privacy settings (including App Tracking Transparency). Those practices are controlled by Apple’s policies and your device settings, not by this standalone page.
+            </p>
+        </article>
+
+        <article class="block" id="children">
+            <h2>Younger players</h2>
+            <p>
+                The game is rated for general audiences on the App Store. Parents and guardians should use Screen Time, Ask to Buy, and Family Sharing controls to manage installs and purchases. If you believe a child has shared personal data in error, contact the developer through the channels listed on the store page or in the official policy.
+            </p>
+        </article>
+
+        <article class="block" id="rights">
+            <h2>Your rights &amp; choices</h2>
+            <p>
+                Depending on where you live, privacy laws may give you rights to access, correct, delete, or restrict certain processing. Because this summary is not legal advice, refer to the developer’s full policy and applicable law. You can also adjust tracking, analytics, and diagnostic sharing in iOS/iPadOS under Settings → Privacy &amp; Security (and related menus).
+            </p>
+        </article>
+
+        <article class="block" id="changes">
+            <h2>Changes over time</h2>
+            <p>
+                Game updates, platform rules, or legal requirements may require changes to privacy practices. When that happens, the effective date at the top of this charter will be updated, and material changes should also appear in the App Store listing or the official developer policy.
+            </p>
+        </article>
+
+        <article class="block" id="official">
+            <h2>Authoritative policy link</h2>
+            <p>
+                <strong>Pirate Fleet Defence</strong> is published on the App Store; the seller shown there is responsible for the legal privacy statement. For the complete, binding text and any contact paths the developer maintains, use:
+            </p>
+            <div class="banner">
+                Developer privacy policy:<br>
+                <a href="https://doc-hosting.flycricket.io/pirate-fleet/010936e8-47d9-4243-bcab-3a056aa744e6/privacy" target="_blank" rel="noopener noreferrer">doc-hosting.flycricket.io/pirate-fleet/…/privacy</a>
+            </div>
+        </article>
+
+        <div class="deck">
+            <p>Return to the game overview or open the store listing for version notes and seller details.</p>
+            <a class="store" href="https://apps.apple.com/us/app/pirate-fleet-defence/id6761258563?uo=4" target="_blank" rel="noopener noreferrer">Pirate Fleet Defence — App Store</a>
+            <div class="nav-row">
+                <a class="home" href="index.html">← Back to game page</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
